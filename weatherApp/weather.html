@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+    <div id="root"></div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+
+        function WheatherApp() {
+            const weatherData = {
+                "hanoi": {
+                    city: "Hà Nội",
+                    temp: 28,
+                    weather: "Nắng",
+                    humidity: 65
+                },
+                "hcm": {
+                    city: "TP.HCM",
+                    temp: 32,
+                    weather: "Có mây",
+                    humidity: 78
+                },
+                "danang": {
+                    city: "Đà Nẵng",
+                    temp: 30,
+                    weather: "Mưa nhẹ",
+                    humidity: 82
+                }
+            };
+
+            const [selectedCity, setSelectedCity] = React.useState("hanoi");
+            const [weathers, setWearthers] = React.useState(weatherData);
+
+            const handleOnchangeSelected = (e) => {
+                setSelectedCity(e.target.value);
+            };
+
+            const handleReset = () => {
+                setWearthers(prev => {
+                    const updatedCity = {
+                        ...prev[selectedCity],
+                        temp: prev[selectedCity].temp + (Math.round(Math.random()) * 2 - 1) * 5,
+                        humidity: prev[selectedCity].humidity + (Math.round(Math.random()) * 2 - 1) * 5
+                    };
+                    return {
+                        ...prev,
+                        [selectedCity]: updatedCity
+                    };
+                });
+            };
+            const currentWeather = weathers[selectedCity];
+
+
+            return (
+                <>
+                    <h3 className="mt-3 mb-3 ms-3">Select City:</h3>
+                    <select
+                        className="form-select w-25 ms-3"
+                        onChange={handleOnchangeSelected}
+                        aria-label="Default select example"
+                    >
+                        {Object.entries(weatherData).map(([key, value]) => (
+                            <option key={key} value={key}>
+                                {value.city}
+                            </option>
+                        ))}
+                    </select>
+
+                    <div className="card mt-3">
+                        <div className="card-body">
+                            <p><span className="fw-semibold">City: </span>{currentWeather.city}</p>
+                            <p><span className="fw-semibold">Temp: </span>{currentWeather.temp}°C</p>
+                            <p>
+                                <span className="fw-semibold">Wheather: </span>
+                                {currentWeather.weather}
+                                {currentWeather.weather === "Nắng" ? <i className="bi bi-brightness-high-fill ms-3 text-warning"></i> : currentWeather.weather === "Có mây" ? <i className="bi bi-cloud-fill ms-3 text-info"></i> : <i className="bi bi-cloud-drizzle ms-3 text-body-secondary"></i>}
+                            </p>
+                            <p><span className="fw-semibold">Humidity: </span>{currentWeather.humidity}%</p>
+                            <button
+                                onClick={handleReset}
+                                type="button"
+                                className="btn btn-secondary"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </>
+            )
+        }
+
+        const app = (
+            <>
+                <WheatherApp />
+            </>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(app);
+    </script>
+</body>
+
+</html>

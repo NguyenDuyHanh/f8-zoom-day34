@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <div id="root"></div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+    <script type="text/babel">
+
+        function ProfileCart() {
+            const [products, setProducts] = React.useState([]);
+            const [loading, setLoading] = React.useState(true);
+
+            React.useEffect(() => {
+                setTimeout(() => {
+                    fetch("https://jsonplaceholder.typicode.com/posts?_limit=12")
+                        .then(res => res.json())
+                        .then(data => setProducts(data))
+                        .finally(() => setLoading(false))
+                }, 2000);
+            }, [])
+
+            const uppercaseFirstAlphabet = (text) => {
+                return text.charAt(0).toUpperCase() + text.slice(1);
+            }
+
+            const cutContentBody = (text) => {
+                return text.slice(0, 100) + "..."
+            }
+
+            console.log(products)
+
+            return (
+                <>
+                    {loading ? <div className="d-flex position-absolute top-50 start-50 translate-middle">
+                        <div className="spinner-border" role="status">
+                            <span className="sr-only"></span>
+                        </div>
+                        <h2 className="ms-2">Loading</h2>
+                    </div> : null}
+                    <div className="container mt-3">
+                        <h1 className="mt-3 mb-3">Product List</h1>
+                        <div className="row">
+                            {products.map(product => (
+                                <div key={product.id} className="col-4 mb-3">
+                                    <div className="card">
+                                        <div className="card-body">
+                                            <h4 className="card-title mt-1">Profile Card User</h4>
+                                            <p className="card-text"><span className="fw-semibold">ID:</span> {product.id}</p>
+                                            <p className="card-text"><span className="fw-semibold">Title:</span> {uppercaseFirstAlphabet(product.title)}</p>
+                                            <p className="card-text"><span className="fw-semibold">Body:</span> {cutContentBody(product.body)}</p>
+                                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                                View details
+                                            </button>
+
+                                            <div className="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                <div className="modal-dialog modal-lg">
+                                                    <div className="modal-content">
+                                                        <div className="modal-header">
+                                                            <h5 className="modal-title" id="exampleModalLabel">Chi tiết</h5>
+                                                            <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                                                        </div>
+                                                        <div className="modal-body">
+                                                            <h4 className="card-title mt-1">Profile Card User</h4>
+                                                            <p className="card-text"><span className="fw-semibold">ID:</span> {product.id}</p>
+                                                            <p className="card-text"><span className="fw-semibold">Title:</span> {product.title}</p>
+                                                            <p className="card-text"><span className="fw-semibold">Body:</span> {product.body}</p>
+                                                        </div>
+                                                        <div className="modal-footer">
+                                                            <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </>
+            )
+        }
+
+
+
+        const app = (
+            <>
+                <ProfileCart />
+            </>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(app);
+    </script>
+</body>
+
+</html>

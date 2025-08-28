@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <div id="root"></div>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+
+        function Hearer() {
+            return <h1 className="text-center mt-3">Counter App</h1>
+        }
+
+        function Button({ name, onClick, className }) {
+            return <button className={className} onClick={onClick}>{name}</button>
+        }
+
+        function Counter() {
+            const [count, setCount] = React.useState(0);
+            return (
+                <>
+                    <h1
+                        className="text-center"
+                        style={{ color: count > 0 ? 'green' : count < 0 ? 'red' : 'gray' }}
+                    >
+                        {count}
+                    </h1>
+
+                    <h3
+                        className='text-center mb-3'
+                        style={{ color: count > 0 ? 'green' : count < 0 ? 'red' : 'gray' }}
+                    >
+                        {count > 0 ? 'Dương' : count < 0 ? 'Âm' : 'Bằng không'}
+                    </h3>
+                    <div className="text-center">
+                        <Button name="Decrease" className="btn btn-danger me-2 ms-2" onClick={() => setCount(count - 1)} />
+                        <Button name="Reset" className="btn btn-secondary me-2 ms-2" onClick={() => setCount(0)} />
+                        <Button name="Increase" className="btn btn-success me-2 ms-2" onClick={() => setCount(count + 1)} />
+                    </div>
+                </>
+            )
+        }
+
+        const app = (
+            <>
+                <Hearer />
+                <Counter />
+            </>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(app);
+    </script>
+</body>
+
+</html>
